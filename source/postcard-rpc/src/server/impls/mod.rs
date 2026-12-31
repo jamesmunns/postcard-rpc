@@ -21,6 +21,14 @@ pub mod usb_gadget;
 pub mod test_channels;
 
 #[cfg(any(
+    test,
+    feature = "embassy-usb-0_5-server",
+    feature = "embassy-usb-0_6-server",
+    all(target_os = "linux", feature = "usb-gadget"),
+))]
+mod log_body;
+
+#[cfg(any(
     feature = "embassy-usb-0_5-server",
     feature = "embassy-usb-0_6-server",
     feature = "embedded-io-async-0_6-server",
